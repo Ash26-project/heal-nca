@@ -4,6 +4,15 @@
 
 Self-Healing Pixel Grower is a tiny **Neural Cellular Automaton (NCA)**, inspired by Mordvintsev et al., *Growing Neural Cellular Automata* (Distill, 2020). Every cell of a small grid holds a 16-number state (its visible RGBA colour plus 12 hidden "signalling" channels) and repeatedly applies the **same tiny learned rule** while only looking at its 3x3 neighbourhood. Starting from a **single seed cell** in the centre of a 20x20 grid (a 16x16 sprite plus a 2-pixel transparent border), the cells grow into a pixel-art sprite (`heart`, `leaf`, `smile` or `star`). Because training uses a **sample pool** and **random damage**, the grown pattern is also self-repairing: erase half of the sprite mid-run and the surviving cells talk to their neighbours and **regrow the missing part**. Everything runs on CPU, needs no downloads, shows coloured previews in the terminal, and saves PPM images with no dependencies beyond PyTorch and NumPy (PNG copies too if Pillow is installed).
 
+## Examples
+
+Real outputs from running `heal-nca-train` (left to right: **Target** | **Grown from 1 seed cell** | **Right half erased** | **Self-healed**):
+
+| Sprite | Target → Grown → Damaged → Healed |
+| :---: | :---: |
+| **Heart** | <img src="assets/examples/heart_strip.png" alt="Heart target, grown, damaged, and healed strip" width="520" /> |
+| **Star** | <img src="assets/examples/star_strip.png" alt="Star target, grown, damaged, and healed strip" width="520" /> |
+
 ## Quickstart (Steps to Run)
 
 Requires Python 3.10 or newer.
